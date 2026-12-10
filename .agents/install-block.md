@@ -6,7 +6,7 @@ One install story, one wording. `README.md` and `.changeset/*` must say **this**
 
 Lead with installs that update themselves. Fall back to skills.sh, labelled "manual updates", only for agents that have no such install. Call a route managed only if it updates without the user running a command. Put any one-time opt-in beside its install command. Never promise "instant".
 
-Every managed route installs from this fork's own marketplace, `.claude-plugin/marketplace.json` and `plugin.json`. The fork is not in `claude-plugins-official`, which ships the upstream plugin. Those routes reinstall only when the `version` in `plugin.json` changes. The Release workflow runs `npm run version`, which copies that field from `package.json`, so users get a release when the "chore: version skills" PR merges.
+Every managed route installs from this fork's own marketplace, `.claude-plugin/marketplace.json` and `plugin.json`. The fork is not in `claude-plugins-official`, which ships the upstream plugin. Those routes reinstall only when the `version` in `plugin.json` changes. Keep `version` in `plugin.json` and `marketplace.json` in step with `package.json` by hand when the "chore: version skills" PR merges.
 
 | Agent         | Route                            | Updates itself?                                                  |
 | ------------- | -------------------------------- | ---------------------------------------------------------------- |
