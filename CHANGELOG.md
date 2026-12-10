@@ -1,5 +1,37 @@
 # mattpocock-skills
 
+## 1.4.0
+
+### Minor Changes
+
+- [#1553](https://github.com/mattpocock/skills/pull/1553) [`72188b2`](https://github.com/WarboxLiam/mattpocock-skills/commit/72188b29f453b07d5759c56e303e1542cb1cea92) Thanks [@mattpocock](https://github.com/mattpocock)! - `grilling` no longer tells the agent to ask questions while its sub-agents are still exploring. Those early questions could change, or arrive in extra batches, while you were answering. Thanks to @itsramiel.
+
+- [#1](https://github.com/WarboxLiam/mattpocock-skills/pull/1) [`3b3e451`](https://github.com/WarboxLiam/mattpocock-skills/commit/3b3e451eef51e78fb736e0301a71ecdef461e6b1) Thanks [@WarboxLiam](https://github.com/WarboxLiam)! - Removed `grill-with-docs`, `triage`, `improve-codebase-architecture`, `wayfinder`, `implement`, `implement-spec`, `prototype`, `code-review`, `wizard`, `retro`, `tdd`, `diagnosing-bugs` and `ask-matt` from the plugin, and all in-progress and misc skills. `setup-matt-pocock-skills` no longer sets up triage labels.
+
+### Patch Changes
+
+- [#1507](https://github.com/mattpocock/skills/pull/1507) [`8755a4c`](https://github.com/WarboxLiam/mattpocock-skills/commit/8755a4c96542ff9da36645553da16948ca9f77f1) Thanks [@mattpocock](https://github.com/mattpocock)! - `domain-modeling` now says what happens to an ADR once the code moves on: the code stays the source of truth for what the app does, a reversal gets a new ADR that names the dropped approach, and the old ADR is deleted. The optional Status field is gone, since it went stale ([#822](https://github.com/mattpocock/skills/issues/822)). Thanks to @iKon85.
+
+- [#1551](https://github.com/mattpocock/skills/pull/1551) [`64dedfb`](https://github.com/WarboxLiam/mattpocock-skills/commit/64dedfb8f9e7fa11ecdac4d0a3d11f26feabb390) Thanks [@mattpocock](https://github.com/mattpocock)! - `domain-modeling` and `setup-matt-pocock-skills` now link to Martin Fowler's explanation of a bounded context.
+
+- [#1485](https://github.com/mattpocock/skills/pull/1485) [`2b7ab8c`](https://github.com/WarboxLiam/mattpocock-skills/commit/2b7ab8c9471fad3fca0a9c0c9e1f52153408172b) Thanks [@mattpocock](https://github.com/mattpocock)! - `domain-modeling` glossaries now show how terms relate inside their definitions: a definition that mentions another glossary term bolds it, and the sentence says how the two relate. Thanks to @stefaneg.
+
+- [#1574](https://github.com/mattpocock/skills/pull/1574) [`1fffdf0`](https://github.com/WarboxLiam/mattpocock-skills/commit/1fffdf0c54d934d4cde43044cdf7477ec5284dfd) Thanks [@mattpocock](https://github.com/mattpocock)! - grilling: a session is done only once every fact is looked up, so an agent can no longer finish by parking unchecked facts in a "not verified" list. Thanks to @jwross24.
+
+- [#1554](https://github.com/mattpocock/skills/pull/1554) [`4536c43`](https://github.com/WarboxLiam/mattpocock-skills/commit/4536c43243015826ff5a107fa6379f3f2419ae6c) Thanks [@mattpocock](https://github.com/mattpocock)! - `handoff` documents now start with the date and time they were written, and tell the next agent to check branches, PRs and issues before acting on them. Thanks to @nbost130 and @OrenSegal.
+
+- [#1550](https://github.com/mattpocock/skills/pull/1550) [`3de4df8`](https://github.com/WarboxLiam/mattpocock-skills/commit/3de4df8e14780aa3dfac669b27d0cc432766d1ef) Thanks [@mattpocock](https://github.com/mattpocock)! - `setup-matt-pocock-skills` now offers a `GLOSSARY-MAP.md` when the repo has several bounded contexts. It used to look for JavaScript workspace files. Thanks to @max-lancaster.
+
+- [#1535](https://github.com/mattpocock/skills/pull/1535) [`1f8d61c`](https://github.com/WarboxLiam/mattpocock-skills/commit/1f8d61cb8488f474a657391d7d7bdb78a36642d7) Thanks [@mattpocock](https://github.com/mattpocock)! - `setup-matt-pocock-skills` no longer ends by listing which skills read the config files. The agent was guessing the list. Thanks to @mrclrchtr.
+
+- [#1530](https://github.com/mattpocock/skills/pull/1530) [`12634f6`](https://github.com/WarboxLiam/mattpocock-skills/commit/12634f63ac25e60a32869116a6e3c06032cf1e17) Thanks [@mattpocock](https://github.com/mattpocock)! - `setup-matt-pocock-skills` now tells agents in GitLab repos to write merge request descriptions with the `pr` skill. Thanks to @CVogel.
+
+- [#1565](https://github.com/mattpocock/skills/pull/1565) [`3e16bfa`](https://github.com/WarboxLiam/mattpocock-skills/commit/3e16bfae7f8810fc16e49adce5e7fe0773c79762) Thanks [@mattpocock](https://github.com/mattpocock)! - teach: removed the orphaned `GLOSSARY-FORMAT.md`, which nothing in the skill linked to. Thanks to @hiwigiwi.
+
+- [#1505](https://github.com/mattpocock/skills/pull/1505) [`255351f`](https://github.com/WarboxLiam/mattpocock-skills/commit/255351f0a1d3a3a1b6fcf87200c1110f5e8c5777) Thanks [@mattpocock](https://github.com/mattpocock)! - `to-tickets` marks a ticket's Parent section as optional, so a ticket from a standalone spec or a conversation, with no parent issue, can leave it out ([#1501](https://github.com/mattpocock/skills/issues/1501)). Thanks to @t4sh.
+
+- [#1495](https://github.com/mattpocock/skills/pull/1495) [`9223538`](https://github.com/WarboxLiam/mattpocock-skills/commit/9223538ac5d57e33b35e5a5198168c59b12f7fa4) Thanks [@mattpocock](https://github.com/mattpocock)! - `to-tickets` now writes the parent issue's title before its reference in a ticket's Parent section, such as `Spec title [#1](https://github.com/WarboxLiam/mattpocock-skills/issues/1)`, so a ticket says what it belongs to without a click ([#1494](https://github.com/mattpocock/skills/issues/1494)). Thanks to @Haltarys.
+
 ## 1.3.2
 
 ### Patch Changes
